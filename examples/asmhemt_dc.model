@@ -1,0 +1,2 @@
+* 基于 VA-Models 的 nfet 样例模型卡。Phase 1 等温设置。
+.model nfet asmhemt (shmod=0 trapmod=0)

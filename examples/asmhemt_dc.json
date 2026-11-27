@@ -1,0 +1,25 @@
+{
+  "dataset_id": "va_models_asmhemt_dc_phase1",
+  "model": {
+    "osdi_path": "../models/va-models-v2.2/asmhemt.osdi",
+    "osdi_sha256": "5d18305037794301530bcbb90e225dea6aa1df046fc411a904a0c28959db1c27",
+    "model_card": "asmhemt_dc.model",
+    "model_name": "nfet",
+    "model_version": "101.4.0",
+    "device_id": "va_models_nfet",
+    "l_m": 2.5e-7,
+    "w_m": 2e-4,
+    "nf": 1,
+    "temperature_c": 27.0
+  },
+  "sweeps": [
+    {"curve_id": "transfer_vds_0p05", "sweep_kind": "transfer", "fixed_v": 0.05, "start_v": -3.0, "stop_v": 3.0, "step_v": 0.01, "split": "fit"},
+    {"curve_id": "transfer_vds_1", "sweep_kind": "transfer", "fixed_v": 1.0, "start_v": -3.0, "stop_v": 3.0, "step_v": 0.01, "split": "fit"},
+    {"curve_id": "transfer_vds_3", "sweep_kind": "transfer", "fixed_v": 3.0, "start_v": -3.0, "stop_v": 3.0, "step_v": 0.01, "split": "fit"},
+    {"curve_id": "transfer_vds_2", "sweep_kind": "transfer", "fixed_v": 2.0, "start_v": -3.0, "stop_v": 3.0, "step_v": 0.01, "split": "holdout"},
+    {"curve_id": "output_vgs_m1", "sweep_kind": "output", "fixed_v": -1.0, "start_v": 0.0, "stop_v": 3.0, "step_v": 0.1, "split": "fit"},
+    {"curve_id": "output_vgs_0", "sweep_kind": "output", "fixed_v": 0.0, "start_v": 0.0, "stop_v": 3.0, "step_v": 0.1, "split": "fit"},
+    {"curve_id": "output_vgs_1", "sweep_kind": "output", "fixed_v": 1.0, "start_v": 0.0, "stop_v": 3.0, "step_v": 0.1, "split": "fit"},
+    {"curve_id": "output_vgs_0p5", "sweep_kind": "output", "fixed_v": 0.5, "start_v": 0.0, "stop_v": 3.0, "step_v": 0.1, "split": "holdout"}
+  ]
+}

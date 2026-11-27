@@ -1,0 +1,136 @@
+{
+  "dataset_id": "va_models_asmhemt_dc_phase1",
+  "revision": 1,
+  "source": "ngspice_dc",
+  "simulator": {
+    "name": "ngspice",
+    "version": "47",
+    "solver": "SPARSE 1.3",
+    "elapsed_s": 0.07602379999298137,
+    "mode": "batch",
+    "timeout_s": 60.0
+  },
+  "model": {
+    "name": "asmhemt",
+    "card_name": "nfet",
+    "version": "101.4.0",
+    "osdi_sha256": "5d18305037794301530bcbb90e225dea6aa1df046fc411a904a0c28959db1c27",
+    "model_card_sha256": "5664422c5b31768863135577e5d6146fbc134f7db20aeaeac8a75f440227f81a",
+    "switches": {
+      "shmod": 0,
+      "trapmod": 0,
+      "rdsmod": 0,
+      "gatemod": 0,
+      "fastfpmod": 0,
+      "fp1mod": 0,
+      "fp2mod": 0,
+      "fp3mod": 0,
+      "fp4mod": 0
+    }
+  },
+  "device": {
+    "device_id": "va_models_nfet",
+    "l_m": 2.5e-07,
+    "w_m": 0.0002,
+    "w_convention": "per_finger",
+    "nf": 1,
+    "temperature_c": 27.0,
+    "tnom_c": 27.0,
+    "ports": {
+      "d": "d",
+      "g": "g",
+      "s": "0",
+      "b": "0",
+      "dt": "0"
+    }
+  },
+  "current": {
+    "unit": "A",
+    "positive": "into_drain",
+    "vector": "-i(vd)"
+  },
+  "curves": [
+    {
+      "curve_id": "transfer_vds_0p05",
+      "sweep_kind": "transfer",
+      "fixed_v": 0.05,
+      "start_v": -3.0,
+      "stop_v": 3.0,
+      "step_v": 0.01,
+      "point_count": 601
+    },
+    {
+      "curve_id": "transfer_vds_1",
+      "sweep_kind": "transfer",
+      "fixed_v": 1.0,
+      "start_v": -3.0,
+      "stop_v": 3.0,
+      "step_v": 0.01,
+      "point_count": 601
+    },
+    {
+      "curve_id": "transfer_vds_3",
+      "sweep_kind": "transfer",
+      "fixed_v": 3.0,
+      "start_v": -3.0,
+      "stop_v": 3.0,
+      "step_v": 0.01,
+      "point_count": 601
+    },
+    {
+      "curve_id": "transfer_vds_2",
+      "sweep_kind": "transfer",
+      "fixed_v": 2.0,
+      "start_v": -3.0,
+      "stop_v": 3.0,
+      "step_v": 0.01,
+      "point_count": 601
+    },
+    {
+      "curve_id": "output_vgs_m1",
+      "sweep_kind": "output",
+      "fixed_v": -1.0,
+      "start_v": 0.0,
+      "stop_v": 3.0,
+      "step_v": 0.1,
+      "point_count": 31
+    },
+    {
+      "curve_id": "output_vgs_0",
+      "sweep_kind": "output",
+      "fixed_v": 0.0,
+      "start_v": 0.0,
+      "stop_v": 3.0,
+      "step_v": 0.1,
+      "point_count": 31
+    },
+    {
+      "curve_id": "output_vgs_1",
+      "sweep_kind": "output",
+      "fixed_v": 1.0,
+      "start_v": 0.0,
+      "stop_v": 3.0,
+      "step_v": 0.1,
+      "point_count": 31
+    },
+    {
+      "curve_id": "output_vgs_0p5",
+      "sweep_kind": "output",
+      "fixed_v": 0.5,
+      "start_v": 0.0,
+      "stop_v": 3.0,
+      "step_v": 0.1,
+      "point_count": 31
+    }
+  ],
+  "parameters": {
+    "VOFF": -1.5,
+    "U0": 0.18000000000000002
+  },
+  "files": {
+    "curves.csv": {
+      "rows": 2528,
+      "sha256": "33092934bae6ae3ad15b8e4d83378b5ff15287eea126ee3caa70ad1af4735d52"
+    }
+  }
+}

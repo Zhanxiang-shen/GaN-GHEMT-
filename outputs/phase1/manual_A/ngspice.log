@@ -1,0 +1,60 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: asm-hemt dc sweeps
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 601
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 601
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 601
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 601
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 31
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 31
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 31
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 31
+@nfet[voff] = -1.9500000000000002e+00
+@nfet[u0] = 1.80000000000000021e-01
+@nfet[tnom] = 2.70000000000000000e+01
+@nfet[shmod] = 0.00000000000000000e+00
+@nfet[trapmod] = 0.00000000000000000e+00
+@nfet[rdsmod] = 0.00000000000000000e+00
+@nfet[gatemod] = 0.00000000000000000e+00
+@nfet[fastfpmod] = 0.00000000000000000e+00
+@nfet[fp1mod] = 0.00000000000000000e+00
+@nfet[fp2mod] = 0.00000000000000000e+00
+@nfet[fp3mod] = 0.00000000000000000e+00
+@nfet[fp4mod] = 0.00000000000000000e+00
+ngspice-47 done
+

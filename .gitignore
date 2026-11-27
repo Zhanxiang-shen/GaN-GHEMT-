@@ -7,12 +7,8 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# 按用户选择暂不纳入版本控制的资料
-# （论文原件、模型文件、生成数据与产物，后续如需可 git add -f 强制加入）
+# 第三方论文原件（版权原因不纳入版本控制）
 docs/A_Parameter_Extraction_Method_for_RF_Transistors_Based_on_AI_Agent.pdf
-models/
-outputs/
-examples/
 
 # 临时草稿
 src/test_demo.py
