@@ -1,5 +1,6 @@
 """验证统一接口、真实 ngspice 行为与参考数据隔离。"""
 
+from csv import reader
 from dataclasses import replace
 from hashlib import sha256
 import json
@@ -12,7 +13,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from a_parameter.artifacts import save_simulation
+from a_parameter.artifacts import new_output, save_simulation
 from a_parameter.reference import generate_reference
 from a_parameter.simulation import DCSweep, ModelConfig, SimulationError, simulate
 
@@ -222,6 +223,24 @@ def test_export_and_refuse_overwrite(baseline, tmp_path):
     assert (directory / "output.png").is_file()
     with pytest.raises(FileExistsError):
         save_simulation(baseline, directory, "test_dc")
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows 权限继承测试。")
+def test_public_output_inherits_parent_acl(tmp_path):
+    identity = subprocess.check_output(["whoami.exe", "/user", "/fo", "csv", "/nh"], encoding="oem")
+    account, sid = next(reader([identity.strip()]))
+    parent = tmp_path / "publication"
+    parent.mkdir()
+    subprocess.run(["icacls.exe", str(parent), "/grant", f"*{sid}:(OI)(CI)(RX)"],
+                   capture_output=True, check=True)
+
+    published = parent / "run"
+    with new_output(published) as staging:
+        (staging / "curves.csv").write_text("id_a\n0\n", encoding="utf-8")
+
+    for path in (published, published / "curves.csv"):
+        acl = subprocess.check_output(["icacls.exe", str(path)], encoding="oem")
+        assert f"{account.casefold()}:(i)" in acl.casefold()
 
 
 def test_blind_export_only_publishes_fit(example, ngspice, tmp_path):

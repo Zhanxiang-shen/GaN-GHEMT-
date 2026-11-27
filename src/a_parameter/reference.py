@@ -59,7 +59,7 @@ def generate_reference(
         raise ValueError("留出曲线与拟合集的偏置完全重合。")
 
     header = {"dataset_id": dataset_id, "revision": 1, "source": "synthetic_ngspice"}
-    with new_output(public_dir) as public, new_output(evaluation_dir) as private:
+    with new_output(public_dir) as public, new_output(evaluation_dir, private=True) as private:
         fit_file = write_curves(public / "fit" / "curves.csv", fit)
         holdout_file = write_curves(private / "holdout" / "curves.csv", holdout)
         public_manifest = {

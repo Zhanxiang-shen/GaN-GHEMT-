@@ -100,7 +100,10 @@ def _finite(value: float, label: str) -> float:
     return float(value)
 
 
-def _overrides(parameters: Mapping[str, float] | None) -> dict[str, float]:
+def validate_parameters(parameters: Mapping[str, float] | None) -> dict[str, float]:
+    """核对可覆盖的模型参数，返回使用小写名称的数值映射。"""
+    if parameters is not None and not isinstance(parameters, Mapping):
+        raise ValueError("参数须为名称到数值的映射。")
     overrides = {}
     for name, value in (parameters or {}).items():
         if not isinstance(name, str) or name.lower() not in _TARGETS:
@@ -214,7 +217,7 @@ def simulate(
         raise ValueError("至少需要一条曲线，且曲线 ID 不能重复。")
     if _finite(timeout_s, "超时") <= 0:
         raise ValueError("超时必须大于零。")
-    overrides = _overrides(parameters)
+    overrides = validate_parameters(parameters)
     osdi, card, osdi_hash = _model_inputs(model)
     command = shutil.which(str(executable))
     if command is None:

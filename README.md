@@ -4,7 +4,7 @@
 
 ## 进度
 
-**已完成 Phase 1 公开算例验收。** ngspice 47 已加载有发布记录的 ASM-HEMT 101.4.0 OSDI，完成多偏置 DC 扫描、VOFF/U0 覆盖验证及独立合成参考数据生成。项目自有器件的模型卡、网表和参考曲线待提供。后续阶段须由用户确认。 [Phase 0 复现路线](docs/reproduction_plan.md)
+**已完成 Phase 2 传统数值优化的公开算例验收。** Phase 1 已验证 ASM-HEMT 101.4.0 与 ngspice 47 的多偏置 DC 接口。Phase 2 使用 Phase 1 的公开拟合集完成 VOFF/U0 联合拟合，生成可复查的误差、调用记录及前后曲线。项目自有器件的模型卡、网表和参考曲线待提供。后续阶段须由用户确认。 [Phase 0 复现路线](docs/reproduction_plan.md)
 
 ## 现有资产
 
@@ -50,6 +50,39 @@ Python 入口为 `a_parameter.simulation.simulate(model, sweeps, parameters=...,
 | 输出 `ID–VDS` | `VGS` 为 −1、0、1 | 31 | 108.66、289.81、490.93 |
 
 公开拟合集 6 条、1,896 点。独立评估集 2 条、632 点，其中 5 个偏置与拟合集重合。相同真值和扫描重跑，两份曲线表的 SHA-256 均一致。Pytest **26 项通过**，覆盖独立网表的转移与输出对照、逐点重复性、参数覆盖、异常处理、输出导出及盲测隔离。 [曲线 CSV](outputs/phase1/reference/fit/curves.csv) · [公开清单](outputs/phase1/reference/manifest.json) · [转移曲线](outputs/phase1/reference/transfer.png) · [输出曲线](outputs/phase1/reference/output.png) · [测试](tests/test_simulation.py)
+
+## Phase 2 联合拟合与验收
+
+`a_parameter.optimization.optimize(model, sweeps, reference, initial_parameters, bounds, max_simulations=...)` 是独立的 Python 入口。初值映射的键决定目标参数，可另传 `fixed_parameters`。初值、固定值及边界共用 Phase 1 的参数校验。CLI 通过 `load_fit_dataset()` 读取公开清单及经过 SHA-256 校验的 `fit/curves.csv`，按清单所列的拟合扫描调用 `optimize()`。真值和留出曲线由独立评估端保管。 [拟合数据入口](src/a_parameter/fit_data.py) · [优化接口](src/a_parameter/optimization.py)
+
+`optimize()` 调用 SciPy `least_squares`，多参数采用有界 TRF，单参数使用 Dogbox，两者均配置 `tr_solver="lsmr"`。目标函数用已有 `simulate()` 获取新参数点的曲线，按 `(curve_id, point_index)` 对齐并校验外端电压。对曲线 `c`，逐点残差为 `(I_sim - I_ref) / (s_c · sqrt(C · n_c))`，其中 `s_c = max(max(abs(I_ref)), I_floor)`，`n_c` 为该曲线点数，`C` 为参与拟合的曲线数。残差的二范数为 NRMSE，各曲线等权。默认 `I_floor = 1e-12 A`。 [残差定义](docs/experiment_design.md#指标) · [SciPy least_squares](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html)
+
+预算按进入 `simulate()` 的调用尝试计数，包含初始仿真、数值差分及失败调用。同一轮求解可以复用与初值完全相同的成功评估。收敛要求 SciPy 成功停止且最佳有效 NRMSE 达到配置阈值。预算耗尽时返回已计算的最佳点，并标记 `budget_exhausted`。仿真或对齐失败时，失败调用的误差为空，结果标记 `simulation_failed`，最终参数、误差及对比曲线为空。
+
+公开实验使用三个转移偏置与三个输出偏置，共 1,896 点。初值和搜索边界是围绕公开模型名义值设定的实验配置，单位与模型声明一致。 [参数证据](docs/asm_hemt_parameters.md) · [实验配置](examples/asmhemt_fit.json)
+
+| 参数 | 初值 | 搜索边界 | 拟合值 |
+| --- | ---: | --- | ---: |
+| VOFF (V) | −2.20 | [−2.50, −1.50] | −1.98368972 |
+| U0 (m²/(V·s)) | 0.150 | [0.10, 0.25] | 0.17312573 |
+
+| 公开拟合集指标 | 初始 | 拟合后 |
+| --- | ---: | ---: |
+| NRMSE | 9.0617e−2 | 3.3326e−10 |
+| RMSE (A) | 1.3005e−2 | 1.2579e−10 |
+
+此次运行耗时约 **1.65 秒**，使用 **18/60 次仿真调用**，满足 `NRMSE ≤ 1e-6` 并以 `gtol` 收敛。Pytest **47 项通过**，包含 Phase 1 的 26 项和 Phase 2 的 21 项。产物包括结构化结果、逐次调用记录、逐点前后对比及两类曲线图。 [优化结果](outputs/phase2/joint_fit/optimization.json) · [调用记录](outputs/phase2/joint_fit/history.csv) · [对比 CSV](outputs/phase2/joint_fit/comparison.csv) · [转移对比](outputs/phase2/joint_fit/transfer.png) · [输出对比](outputs/phase2/joint_fit/output.png)
+
+在项目根目录执行人工验收，输出使用新目录。
+
+```powershell
+& '.\.venv\Scripts\python.exe' -B -m pytest tests -q -p no:cacheprovider
+$phase2Run = Join-Path '.\outputs\phase2' ('acceptance_' + [guid]::NewGuid().ToString('N'))
+& '.\.venv\Scripts\python.exe' -B -m a_parameter.cli optimize '.\examples\asmhemt_dc.json' --reference '.\outputs\phase1\reference' --settings '.\examples\asmhemt_fit.json' --out $phase2Run --ngspice 'D:\soft\Spice64\bin\ngspice_con.exe'
+Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $phase2Run 'optimization.json')
+```
+
+通过标准为测试全部通过、`converged=true`、`final_error.nrmse ≤ 1e-6`，且 `simulation_calls ≤ 60`。`comparison.csv` 应有 1,896 个对齐点，图中优化后实线应与参考点重合。
 
 ## 文档
 

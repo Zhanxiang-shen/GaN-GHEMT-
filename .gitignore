@@ -1,0 +1,18 @@
+# 敏感信息
+.env
+
+# Python 运行产物
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 按用户选择暂不纳入版本控制的资料
+# （论文原件、模型文件、生成数据与产物，后续如需可 git add -f 强制加入）
+docs/A_Parameter_Extraction_Method_for_RF_Transistors_Based_on_AI_Agent.pdf
+models/
+outputs/
+examples/
+
+# 临时草稿
+src/test_demo.py
